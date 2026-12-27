@@ -22,7 +22,7 @@ The system acquires multi-channel galvanically isolated AC/DC analog voltage sig
 • GNSS & GSM Module: SIM808 module interfaced via UART for real-time GNSS positioning/UTC time synchronization (+UGNSINF parsing) and SMS telemetry fallback.
 • Galvanic Analog Front-End (AFE): 4-channel transformer-isolated analog inputs (T1–T4) paired with precision operational amplifiers (OP177GP) and Zener over-voltage protection (DB25 industrial connector).
 • Industrial Power Supply: Multi-rail switching buck regulators (LM2576 series) providing isolated digital and symmetric analog rails with reverse-polarity and surge protection.
-(Place your PCB 3D renders and Schematic images from Hardware/ here)
+(https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Top%201.png) (https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Bottom%201.png) (https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Sampling.png) (https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/MCU.png)
 
 ⚙️ 2. Bare-Metal Firmware (C / MPLAB X)
 
@@ -62,10 +62,3 @@ Byte Offset	Size	Field	Format / Description
 70 – 77
 	8 Bytes	Digital Inputs	4 × 16-bit Digital port states
 
-
----
-
-
-> * Designed a multi-rail industrial PCB featuring a **dsPIC30F4011** DSC, **ENC424J600** 10/100 Ethernet controller, **SIM808** GNSS/GSM module, and a 4-channel transformer-isolated analog front-end (`OP177GP`).
-> * Engineered bare-metal C firmware based on Microchip hardware reference manuals, implementing a 16-bit SPI driver, interrupt-driven ADC/UART acquisition, SIM808 AT-command GNSS parsing, and a custom **Ethernet/ARP/IPv4/UDP/DHCP** network stack.
-> * Developed a multi-threaded **C# WinForms** telemetry client to decode 78-byte binary UDP frames, display calibrated AC voltage levels (`vAC`) and GNSS coordinates, and render real-time synthesized sine waveforms.
