@@ -11,10 +11,9 @@ An end-to-end **Industrial Voltage Monitoring & GNSS Telemetry System** engineer
 
 The system acquires multi-channel galvanically isolated AC/DC analog voltage signals, digital inputs, and GNSS coordinates/timestamps in real time. The embedded firmware encapsulates telemetry data into structured 78-byte binary UDP frames and streams them over 10/100 Ethernet to a host PC for live decoding and waveform visualization, with GSM/SMS fallback via SIM808.
 
-```text
-[Isolated Voltage & Digital Inputs] ──┐
+```[Isolated Voltage & Digital Inputs] ──┐
                                       ├──► [dsPIC30F4011 MCU] ──(SPI)──► [ENC424J600 Ethernet] ──(UDP)──► [C# Desktop Client]
-[SIM808 GNSS / GSM Module] ───────────┘
+```[SIM808 GNSS / GSM Module] ───────────┘
 
 🛠 1. Hardware Architecture (Schematic & PCB)
 
@@ -66,7 +65,7 @@ Byte Offset	Size	Field	Format / Description
 
 ---
 
-> **Industrial Voltage Monitoring & GPS Telemetry System (dsPIC30F, SIM808 & C#)** | *2016 – 2017*
+
 > * Designed a multi-rail industrial PCB featuring a **dsPIC30F4011** DSC, **ENC424J600** 10/100 Ethernet controller, **SIM808** GNSS/GSM module, and a 4-channel transformer-isolated analog front-end (`OP177GP`).
 > * Engineered bare-metal C firmware based on Microchip hardware reference manuals, implementing a 16-bit SPI driver, interrupt-driven ADC/UART acquisition, SIM808 AT-command GNSS parsing, and a custom **Ethernet/ARP/IPv4/UDP/DHCP** network stack.
 > * Developed a multi-threaded **C# WinForms** telemetry client to decode 78-byte binary UDP frames, display calibrated AC voltage levels (`vAC`) and GNSS coordinates, and render real-time synthesized sine waveforms.
