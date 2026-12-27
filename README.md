@@ -29,6 +29,12 @@ The system acquires multi-channel galvanically isolated AC/DC analog voltage sig
 | **Analog Sampling Schematic** | **MCU & Ethernet Schematic** |
 | ![Sampling Schematic](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Sampling.png) | ![MCU Schematic](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/MCU.png) |
 
+### Hardware Prototype & Industrial Enclosure
+
+| Assembled Main PCB | Multi-Board Bench Testing | DIN-Rail Industrial Enclosure |
+| :---: | :---: | :---: |
+| ![Assembled PCB](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/PCB_Assembled.jpg) | ![Bench Testing](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Multi_Board_Test.jpg) | ![Industrial Enclosure](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Industrial_Enclosure.jpg) |
+
 
 ⚙️ **2. Bare-Metal Firmware (C / MPLAB X)**
 
