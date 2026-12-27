@@ -15,7 +15,7 @@ The system acquires multi-channel galvanically isolated AC/DC analog voltage sig
                                       ├──► [dsPIC30F4011 MCU] ──(SPI)──► [ENC424J600 Ethernet] ──(UDP)──► [C# Desktop Client]
 [SIM808 GNSS / GSM Module] ───────────┘
 ```
-🛠 1. Hardware Architecture (Schematic & PCB)
+🛠 **1. Hardware Architecture (Schematic & PCB)**
 
 • Microcontroller: Microchip dsPIC30F4011 (16-bit Digital Signal Controller running with PLLx16).
 • Ethernet MAC/PHY: Microchip ENC424J600 (10/100 Base-T Ethernet controller interfaced via high-speed 16-bit SPI with isolated RJ45 magnetics).
@@ -28,10 +28,9 @@ The system acquires multi-channel galvanically isolated AC/DC analog voltage sig
 | ![PCB Top](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Top%201.png) | ![PCB Bottom](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Bottom%201.png) |
 | **Analog Sampling Schematic** | **MCU & Ethernet Schematic** |
 | ![Sampling Schematic](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Sampling.png) | ![MCU Schematic](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/MCU.png) |
-| **C# Data Collector** |
-| ![Live Demo](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Software/UI.jpg) |
 
-⚙️ 2. Bare-Metal Firmware (C / MPLAB X)
+
+⚙️ **2. Bare-Metal Firmware (C / MPLAB X)**
 
 Developed in C without an RTOS or high-level third-party networking libraries, implementing low-level hardware protocols strictly based on Microchip datasheets, Family Reference Manuals, and application notes:
 • Custom 16-Bit SPI Driver (SPIConnection.c): Low-level register and SRAM buffer read/write routines tailored to the ENC424J600 SPI command set and timing specifications.
@@ -43,11 +42,14 @@ Developed in C without an RTOS or high-level third-party networking libraries, i
 • SIM808 GNSS/GSM Driver (Sim908.c / UART ISR): AT-command state machine and interrupt-driven UART ring buffer (_U1RXInterrupt) for parsing GNSS UTC timestamps, latitude, and longitude.
 • Real-Time Acquisition (PIC30F4011.c): Interrupt-driven 10-bit simultaneous ADC sampling (_ADCInterrupt), 32-bit timer scheduling (_T3Interrupt), and Change Notification digital inputs (_CNInterrupt).
 
-💻 3. Desktop Telemetry & Waveform Visualizer (C# WinForms)
+💻 **3. Desktop Telemetry & Waveform Visualizer (C# WinForms)**
 
 • Multi-Threaded UDP Engine: Listens on UDP Port 10124 for incoming 78-byte telemetry frames and transmits control commands on Port 10123.
 • Binary Frame Decoder: Extracts the hardware MAC ID, parses ASCII GNSS timestamps and coordinates (Latitude/Longitude), and converts raw 16-bit ADC counts into calibrated AC voltage levels (e.g., 224.47 vAC).
 • Synthesized Waveform Display: Rather than plotting raw high-speed ADC sample buffers directly, the GDI+ engine (600×300 grid) uses the received calibrated voltage level as the amplitude parameter to render a real-time synthesized sine wave, complete with interactive Scale, Frequency, and DC Offset controls.
+
+| **C# Data Collector** |
+| ![Live Demo](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Software/UI.jpg) |
 
 📡 UDP Telemetry Packet Structure (78 Bytes)
 
