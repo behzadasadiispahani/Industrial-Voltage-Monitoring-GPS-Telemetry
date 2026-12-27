@@ -49,6 +49,7 @@ Developed in C without an RTOS or high-level third-party networking libraries, i
 • Synthesized Waveform Display: Rather than plotting raw high-speed ADC sample buffers directly, the GDI+ engine (600×300 grid) uses the received calibrated voltage level as the amplitude parameter to render a real-time synthesized sine wave, complete with interactive Scale, Frequency, and DC Offset controls.
 
 | **C# Data Collector** |
+| :---: |
 | ![Live Demo](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Software/UI.jpg) |
 
 📡 UDP Telemetry Packet Structure (78 Bytes)
