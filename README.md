@@ -10,11 +10,11 @@ An end-to-end **Industrial Voltage Monitoring & GNSS Telemetry System** engineer
 ## 📌 System Overview
 
 The system acquires multi-channel galvanically isolated AC/DC analog voltage signals, digital inputs, and GNSS coordinates/timestamps in real time. The embedded firmware encapsulates telemetry data into structured 78-byte binary UDP frames and streams them over 10/100 Ethernet to a host PC for live decoding and waveform visualization, with GSM/SMS fallback via SIM808.
-
-```[Isolated Voltage & Digital Inputs] ──┐
+```text
+[Isolated Voltage & Digital Inputs] ──┐
                                       ├──► [dsPIC30F4011 MCU] ──(SPI)──► [ENC424J600 Ethernet] ──(UDP)──► [C# Desktop Client]
-```[SIM808 GNSS / GSM Module] ───────────┘
-
+[SIM808 GNSS / GSM Module] ───────────┘
+```
 🛠 1. Hardware Architecture (Schematic & PCB)
 
 • Microcontroller: Microchip dsPIC30F4011 (16-bit Digital Signal Controller running with PLLx16).
