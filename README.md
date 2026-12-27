@@ -22,7 +22,12 @@ The system acquires multi-channel galvanically isolated AC/DC analog voltage sig
 • GNSS & GSM Module: SIM808 module interfaced via UART for real-time GNSS positioning/UTC time synchronization (+UGNSINF parsing) and SMS telemetry fallback.
 • Galvanic Analog Front-End (AFE): 4-channel transformer-isolated analog inputs (T1–T4) paired with precision operational amplifiers (OP177GP) and Zener over-voltage protection (DB25 industrial connector).
 • Industrial Power Supply: Multi-rail switching buck regulators (LM2576 series) providing isolated digital and symmetric analog rails with reverse-polarity and surge protection.
-(https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Top%201.png) (https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Bottom%201.png) (https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Sampling.png) (https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/MCU.png)
+
+| PCB Top View | PCB Bottom View |
+| :---: | :---: |
+| ![PCB Top](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Top%201.png) | ![PCB Bottom](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Bottom%201.png) |
+| **Analog Sampling Schematic** | **MCU & Ethernet Schematic** |
+| ![Sampling Schematic](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/Sampling.png) | ![MCU Schematic](https://github.com/behzadasadiispahani/Industrial-Voltage-Monitoring-GPS-Telemetry/blob/main/Hardware/MCU.png) |
 
 ⚙️ 2. Bare-Metal Firmware (C / MPLAB X)
 
